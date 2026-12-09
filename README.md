@@ -6,12 +6,13 @@ Align, fuse, repair and verify existing 3D Gaussian Splatting (3DGS) PLY models,
 
 ## 下载 Windows 安装包
 
-最新版 **[v1.0.3](https://github.com/Lig10215/gaussian-splat-fusion/releases/tag/v1.0.3)**：[GaussianSplatFusion-1.0.3-Win64-Private-Feishu-Setup.exe](https://github.com/Lig10215/gaussian-splat-fusion/releases/download/v1.0.3/GaussianSplatFusion-1.0.3-Win64-Private-Feishu-Setup.exe)（Windows 64 位，65.3 MiB）
+最新版 **[v1.0.4](https://github.com/Lig10215/gaussian-splat-fusion/releases/tag/v1.0.4)**：[GaussianSplatFusion-1.0.4-Win64-Private-Feishu-Setup.exe](https://github.com/Lig10215/gaussian-splat-fusion/releases/download/v1.0.4/GaussianSplatFusion-1.0.4-Win64-Private-Feishu-Setup.exe)（Windows 64 位，66.0 MiB）
 
-SHA256：`acabbd6ff46d7e73624d5bd3739b173754acdfa08ed8f7225ac3e80dcb44d215`
+SHA256：`0ad78614667065ea4af3606334ca8eaf503b533104d60537a17fac39b78ad32a`
 
-> 提示：v1.0.3 为 Private-Feishu 私用版，包内旧的飞书机器人配置已于发布前
-> 轮换失效；不需要报错上传功能的用户可改用 [v1.0.1 公开发布版](https://github.com/Lig10215/gaussian-splat-fusion/releases/tag/v1.0.1)。
+> 提示：v1.0.4 为 Private-Feishu 私用版，安装包内**不含任何预置的机器人地址或密钥**，
+> 需要报错上传功能的用户请在「配置飞书」里填写自己的机器人；不需要该功能的用户可改用
+> [v1.0.1 公开发布版](https://github.com/Lig10215/gaussian-splat-fusion/releases/tag/v1.0.1)。
 
 下载后可用 `certutil -hashfile <文件名> SHA256` 核对完整性。历史版本与完整说明见 [Releases](https://github.com/Lig10215/gaussian-splat-fusion/releases)。
 
@@ -20,6 +21,7 @@ SHA256：`acabbd6ff46d7e73624d5bd3739b173754acdfa08ed8f7225ac3e80dcb44d215`
 | 支持 | 不支持 |
 |---|---|
 | 基于 SfM 轨迹或实测对应点的鲁棒 Sim(3) 配准、尺度锁定 ICP 微调 | 从照片训练 / 重建缺失几何 |
+| 双室内扫描的局部重叠自动搜索与正反双向验证配准（无需航拍基准） | 无重叠扫描之间的凭空补全 |
 | 按三维区域显式划分「单一所有权」的模型融合，保留来源行映射 | 把多个模型直接拼接成叠层外墙 |
 | 漂浮物、重复墙 / 台阶、透明屋顶 / 楼板、局部文字与亮度的诊断修复 | 自动猜测软混合带、自动鱼眼重训练 |
 | CPU 参考渲染、像素贡献 trace、全场景遮挡审计、未修改区域保留验证 | 替代用户在真实查看器里的目视验收 |
@@ -63,7 +65,7 @@ references/
   interfaces.md          PLY 字段约定、CLI 参数、JSON/NPY 数据接口
   verification.md        验收清单、反向遮挡测试、交付证据
   troubleshooting.md     模糊、重影、透地、导入异常的定位路径
-  case-studies.md        两个实际场景的经验记录
+  case-studies.md        三个实际场景的经验记录（含双室内自动配准）
   validation-record.md   已执行测试及其边界
 scripts/                 13 个 Python 模块 + CLI + 自检，纯 CPU
 ```
